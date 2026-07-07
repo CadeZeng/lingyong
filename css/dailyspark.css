@@ -1,0 +1,286 @@
+/* ============================================
+   灵涌 MindSpring - 每日灵涌样式
+   精美纸质卡片居中浮动
+   ============================================ */
+
+.dailyspark-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at top, rgba(232, 201, 168, 0.4), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(224, 229, 236, 0.5), transparent 60%),
+    var(--color-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景光点 */
+.dailyspark-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dailyspark-decor .glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.3;
+}
+
+.dailyspark-decor .glow:nth-child(1) {
+  width: 200px; height: 200px;
+  background: var(--color-primary-light);
+  top: 10%; left: -50px;
+}
+
+.dailyspark-decor .glow:nth-child(2) {
+  width: 150px; height: 150px;
+  background: #B8D4D9;
+  bottom: 20%; right: -30px;
+}
+
+/* 顶部 */
+.dailyspark-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-5);
+  position: relative;
+  z-index: 5;
+}
+
+.dailyspark-back {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-soft);
+  transition: all var(--duration-fast);
+}
+
+.dailyspark-back:active {
+  transform: scale(0.9);
+}
+
+.dailyspark-back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dailyspark-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  letter-spacing: 0.1em;
+}
+
+.dailyspark-date {
+  font-family: var(--font-serif);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* 主卡片 */
+.dailyspark-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  position: relative;
+  z-index: 5;
+}
+
+.spark-card {
+  width: 100%;
+  max-width: 320px;
+  padding: var(--space-10) var(--space-8);
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  animation: cardFloat var(--duration-slow) var(--ease-spring);
+  cursor: pointer;
+}
+
+@keyframes cardFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) rotate(-2deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+.spark-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary-light), var(--color-primary), var(--color-primary-light));
+}
+
+.spark-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(212, 163, 115, 0.05), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(184, 212, 217, 0.05), transparent 40%);
+  pointer-events: none;
+}
+
+.spark-card-header {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+  letter-spacing: 0.05em;
+  text-align: center;
+  position: relative;
+}
+
+.spark-card-date {
+  font-family: var(--font-serif);
+  color: var(--color-primary-dark);
+  font-weight: 500;
+}
+
+.spark-quote-mark {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  color: var(--color-primary-light);
+  opacity: 0.4;
+  line-height: 1;
+  margin-bottom: var(--space-2);
+  text-align: center;
+}
+
+.spark-text {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.8;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: var(--space-8);
+  letter-spacing: 0.03em;
+  font-weight: 500;
+}
+
+.spark-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.spark-meta-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+/* 操作按钮 */
+.spark-actions {
+  display: flex;
+  gap: var(--space-3);
+  position: relative;
+  z-index: 5;
+  padding: 0 var(--space-6) var(--space-10);
+}
+
+.spark-btn {
+  flex: 1;
+  padding: var(--space-4);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-spring);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.spark-btn-expand {
+  background: var(--color-text);
+  color: var(--color-bg-warm);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.spark-btn-expand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.spark-btn-expand:active {
+  transform: scale(0.97);
+}
+
+.spark-btn-swap {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  color: var(--color-text-soft);
+  border: 1px solid var(--color-mist-dark);
+}
+
+.spark-btn-swap:hover {
+  background: white;
+  color: var(--color-text);
+}
+
+.spark-btn:active {
+  transform: scale(0.97);
+}
+
+.spark-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 底部提示 */
+.dailyspark-hint {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding-bottom: var(--space-6);
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+}
+
+/* 切换动画 */
+.spark-card.swapping {
+  animation: cardSwap 0.5s var(--ease-soft) forwards;
+}
+
+@keyframes cardSwap {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+}
+
+.spark-card.entering {
+  animation: cardFloat 0.5s var(--ease-spring);
+}

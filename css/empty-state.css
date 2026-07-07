@@ -1,0 +1,195 @@
+/* ============================================
+   灵涌 MindSpring - 空状态与加载状态
+   简约线条 + 暖色调
+   ============================================ */
+
+/* ---------- 空状态（通用） ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* 简约线条图标 - 用边框勾勒的暖色线性图 */
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-5);
+  position: relative;
+  color: var(--color-primary);
+  opacity: 0.85;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* 中心点缀的小光点，呼应"灵感萌芽" */
+.empty-state-icon::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  opacity: 0.5;
+}
+
+/* 当 icon 是 emoji 文本时，隐藏小光点 */
+.empty-state-icon:not(:empty)::after {
+  display: none;
+}
+
+.empty-state-icon svg {
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  opacity: 0.5;
+}
+
+.empty-state-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-card-title);
+  color: var(--color-text-soft);
+  margin-bottom: var(--space-2);
+  letter-spacing: 0.03em;
+}
+
+.empty-state-desc {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 240px;
+}
+
+/* 暖色装饰底线 - 一抹暖意 */
+.empty-state-divider {
+  width: 32px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, transparent, var(--color-primary-light), transparent);
+  margin: var(--space-5) auto 0;
+}
+
+/* 空状态操作按钮容器 */
+.empty-state-action {
+  margin-top: var(--space-5);
+}
+
+/* 空状态按钮 */
+.empty-state-btn {
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: var(--text-caption);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-soft);
+  box-shadow: 0 2px 8px var(--color-primary-glow);
+}
+
+.empty-state-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+}
+
+.empty-state-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- AI 加载状态 ---------- */
+/* 水波纹同心圆扩散动画定义在 animations.css 的 .ai-loading-wave */
+.ai-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+}
+
+.ai-loading-wave {
+  margin-bottom: var(--space-5);
+}
+
+.ai-loading-text {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--color-primary-dark);
+  letter-spacing: 0.08em;
+  animation: aiTextPulse 1.6s var(--ease-soft) infinite;
+}
+
+.ai-loading-sub {
+  margin-top: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+@keyframes aiTextPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ---------- 错误状态 ---------- */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+}
+
+.error-state-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(224, 122, 95, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+  color: #E07A5F;
+}
+
+.error-state-text {
+  font-family: var(--font-serif);
+  font-size: var(--text-card-title);
+  color: var(--color-text-soft);
+  margin-bottom: var(--space-2);
+}
+
+.error-state-desc {
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  max-width: 240px;
+}
+
+.error-state-retry {
+  margin-top: var(--space-5);
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--color-primary-dark);
+  font-size: var(--text-caption);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-soft);
+}
+
+.error-state-retry:active {
+  transform: scale(0.96);
+  background: var(--color-primary);
+  color: white;
+}

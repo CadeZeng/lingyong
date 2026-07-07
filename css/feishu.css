@@ -1,0 +1,497 @@
+/* ============================================
+   灵涌 MindSpring - 飞书集成样式
+   ============================================ */
+
+.feishu-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base);
+}
+
+.feishu-overlay.show { opacity: 1; pointer-events: auto; }
+
+.feishu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-5);
+}
+
+.feishu-back {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-mist-light);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-soft);
+}
+
+.feishu-back svg { width: 18px; height: 18px; }
+.feishu-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.feishu-body { flex: 1; overflow-y: auto; padding: 0 var(--space-6) var(--space-8); }
+
+/* 完整度评分 */
+.completeness-card {
+  padding: var(--space-6);
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.completeness-score {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.completeness-score .percent { font-size: 24px; }
+
+.completeness-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+  margin-bottom: var(--space-4);
+}
+
+.completeness-bar {
+  height: 8px;
+  background: var(--color-mist);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.completeness-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #E07A5F, var(--color-primary));
+  border-radius: var(--radius-full);
+  transition: width 0.8s var(--ease-soft);
+}
+
+.completeness-result {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+}
+
+.completeness-suggestions {
+  text-align: left;
+  background: var(--color-mist-light);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+  line-height: 1.8;
+}
+
+.completeness-suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.completeness-suggestion-item:last-child { margin-bottom: 0; }
+
+.completeness-suggestion-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* 飞书配置面板 */
+.feishu-config {
+  padding: var(--space-5);
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-4);
+}
+
+.feishu-config-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.feishu-config-field {
+  margin-bottom: var(--space-4);
+}
+
+.feishu-config-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+  margin-bottom: var(--space-2);
+}
+
+.feishu-wiki-select {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-mist-dark);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  outline: none;
+}
+
+.feishu-config-input {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-mist-dark);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  outline: none;
+}
+
+.feishu-preview {
+  padding: var(--space-4);
+  background: var(--color-bg-warm);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-primary);
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+  line-height: 1.7;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.feishu-create-btn {
+  width: 100%;
+  padding: var(--space-4);
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+}
+
+.feishu-create-btn:disabled {
+  background: var(--color-mist-dark);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 同步状态徽章 */
+.feishu-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.feishu-sync-badge.synced {
+  background: rgba(122, 155, 118, 0.15);
+  color: #5B7D58;
+}
+
+.feishu-sync-badge.outdated {
+  background: rgba(224, 122, 95, 0.15);
+  color: #C45B3F;
+}
+
+.feishu-sync-badge svg { width: 12px; height: 12px; }
+
+/* 授权引导 */
+.feishu-auth {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.feishu-auth-icon {
+  font-size: 56px;
+  margin-bottom: var(--space-4);
+}
+
+.feishu-auth-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.feishu-auth-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: var(--space-6);
+}
+
+.feishu-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  background: #3370FF;
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+/* 成功提示 */
+.feishu-success {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.feishu-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(122, 155, 118, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+  color: #5B7D58;
+}
+
+.feishu-success-icon svg { width: 36px; height: 36px; }
+
+.feishu-success-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.feishu-success-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.feishu-success-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: #3370FF;
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+/* ============================================
+   盒子级飞书同步样式
+   ============================================ */
+
+/* 同步状态指示器（盒子详情页顶部） */
+.sync-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: opacity var(--duration-fast);
+}
+
+.sync-indicator.synced {
+  background: rgba(76, 175, 80, 0.12);
+  color: #4CAF50;
+}
+
+.sync-indicator.paused {
+  background: rgba(158, 158, 158, 0.15);
+  color: var(--color-text-muted);
+}
+
+.sync-indicator.unsynced {
+  background: var(--color-mist);
+  color: var(--color-text-muted);
+}
+
+.sync-indicator:active {
+  opacity: 0.6;
+}
+
+/* 状态圆点 */
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.sync-dot.green {
+  background: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+  animation: syncPulse 2s ease-in-out infinite;
+}
+
+.sync-dot.yellow {
+  background: #FFA726;
+  box-shadow: 0 0 0 3px rgba(255, 167, 38, 0.2);
+}
+
+.sync-dot.gray {
+  background: #BDBDBD;
+}
+
+@keyframes syncPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2); }
+  50% { box-shadow: 0 0 0 5px rgba(76, 175, 80, 0.1); }
+}
+
+/* 同步管理页 */
+.feishu-sync-manage {
+  padding: var(--space-4) 0;
+}
+
+.sync-status-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+}
+
+.sync-status-card.synced {
+  background: rgba(76, 175, 80, 0.08);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.sync-status-card.paused {
+  background: rgba(158, 158, 158, 0.1);
+  border: 1px solid rgba(158, 158, 158, 0.2);
+}
+
+.sync-status-card .sync-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+}
+
+.sync-status-text {
+  flex: 1;
+}
+
+.sync-status-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.sync-status-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+  line-height: 1.6;
+}
+
+/* 同步操作按钮 */
+.sync-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sync-action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-card);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.sync-action-btn:active {
+  transform: scale(0.97);
+  background: var(--color-bg-warm);
+}
+
+.sync-action-btn.danger {
+  color: #E53935;
+  border-color: rgba(229, 57, 53, 0.2);
+}
+
+.sync-action-btn.danger:active {
+  background: rgba(229, 57, 53, 0.05);
+}
+
+.sync-action-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.sync-action-btn.danger svg {
+  color: #E53935;
+}
+
+/* 盒子同步徽章（列表卡片用） */
+.box-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  margin-top: var(--space-1);
+}
+
+.box-sync-badge.synced {
+  background: rgba(76, 175, 80, 0.12);
+  color: #4CAF50;
+}
+
+.box-sync-badge.paused {
+  background: rgba(158, 158, 158, 0.15);
+  color: var(--color-text-muted);
+}
+
+.box-sync-badge .sync-dot {
+  width: 6px;
+  height: 6px;
+}

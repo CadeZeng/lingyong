@@ -1,0 +1,535 @@
+/* ============================================
+   灵涌 MindSpring - 新用户引导页样式
+   全屏覆盖 + 滑动引导 + 丰富动画
+   ============================================ */
+
+/* 覆盖层 */
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+  background:
+    radial-gradient(ellipse at 30% 15%, rgba(232, 201, 168, 0.55), transparent 55%),
+    radial-gradient(ellipse at 75% 85%, rgba(184, 212, 217, 0.35), transparent 55%),
+    linear-gradient(160deg, var(--color-bg-warm) 0%, var(--color-bg) 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease-soft), visibility 0.45s var(--ease-soft);
+  overflow: hidden;
+}
+
+.onboarding-overlay.onboarding-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.onboarding-overlay.onboarding-closing {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.4s var(--ease-soft), transform 0.4s var(--ease-soft);
+}
+
+/* 背景浮动光点装饰 */
+.onboarding-overlay::before,
+.onboarding-overlay::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-primary);
+  opacity: 0.1;
+  pointer-events: none;
+  animation: onboardingFloat 6s var(--ease-soft) infinite alternate;
+}
+
+.onboarding-overlay::before {
+  width: 220px;
+  height: 220px;
+  top: -80px;
+  left: -60px;
+}
+
+.onboarding-overlay::after {
+  width: 160px;
+  height: 160px;
+  bottom: -50px;
+  right: -40px;
+  animation-delay: 1.5s;
+  animation-duration: 7s;
+}
+
+@keyframes onboardingFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(20px, -25px) scale(1.08); }
+}
+
+/* 跳过按钮 */
+.onboarding-skip {
+  align-self: flex-end;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-full);
+  transition: all var(--duration-fast);
+  z-index: 2;
+}
+
+.onboarding-skip:hover {
+  color: var(--color-text-soft);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* 滑动轨道容器 */
+.onboarding-track-wrap {
+  width: 100%;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.onboarding-track-wrap:active {
+  cursor: grabbing;
+}
+
+.onboarding-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s var(--ease-spring);
+  will-change: transform;
+}
+
+/* 单页 - 严格等于容器宽度，确保每次只显示一页 */
+.onboarding-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  text-align: center;
+}
+
+/* 视觉动画容器 */
+.onboarding-visual {
+  width: clamp(160px, 55vmin, 280px);
+  height: clamp(160px, 55vmin, 280px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-8);
+  opacity: 0;
+  transform: scale(0.85);
+  animation: onboardingVisualIn 0.8s var(--ease-spring) forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes onboardingVisualIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 标题 */
+.onboarding-title {
+  font-size: clamp(var(--text-xl), 7vmin, var(--text-3xl));
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: onboardingTextIn 0.6s var(--ease-soft) forwards;
+  animation-delay: 0.35s;
+}
+
+.onboarding-subtitle {
+  font-size: clamp(var(--text-base), 4.5vmin, var(--text-lg));
+  color: var(--color-primary-dark);
+  font-weight: 500;
+  margin-bottom: var(--space-4);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: onboardingTextIn 0.6s var(--ease-soft) forwards;
+  animation-delay: 0.45s;
+}
+
+.onboarding-desc {
+  font-size: clamp(13px, 3.6vmin, var(--text-sm));
+  color: var(--color-text-soft);
+  line-height: 1.8;
+  max-width: min(280px, 80vmin);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: onboardingTextIn 0.6s var(--ease-soft) forwards;
+  animation-delay: 0.55s;
+}
+
+@keyframes onboardingTextIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 圆点指示器 */
+.onboarding-dots {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  z-index: 2;
+}
+
+.onboarding-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-mist-dark);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-spring);
+}
+
+.onboarding-dot.active {
+  width: 24px;
+  background: var(--color-primary);
+  opacity: 1;
+}
+
+/* 底部操作区 */
+.onboarding-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 340px;
+  z-index: 2;
+}
+
+.onboarding-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-mist-dark);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--color-text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--duration-fast);
+}
+
+.onboarding-nav:hover {
+  background: white;
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-light);
+}
+
+.onboarding-nav:active {
+  transform: scale(0.9);
+}
+
+/* 主按钮 */
+.onboarding-cta {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  border: none;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  color: white;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 24px var(--color-primary-glow);
+  transition: all var(--duration-base) var(--ease-spring);
+  position: relative;
+  overflow: hidden;
+}
+
+.onboarding-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--color-primary-glow-strong);
+}
+
+.onboarding-cta:active {
+  transform: scale(0.97);
+}
+
+.onboarding-cta.is-final {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  animation: onboardingCtaPulse 2.2s var(--ease-soft) infinite;
+}
+
+@keyframes onboardingCtaPulse {
+  0%, 100% { box-shadow: 0 8px 24px var(--color-primary-glow); }
+  50% { box-shadow: 0 8px 32px var(--color-primary-glow-strong), 0 0 0 8px rgba(212, 163, 115, 0.08); }
+}
+
+/* ============================================
+   动画 1：闪电 - 极速捕获
+   ============================================ */
+.anim-lightning {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightning-glow {
+  position: absolute;
+  width: clamp(140px, 45vmin, 220px);
+  height: clamp(140px, 45vmin, 220px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 163, 115, 0.4), transparent 65%);
+  animation: lightningGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes lightningGlow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+.lightning-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary);
+  opacity: 0;
+}
+
+.lightning-ring-1 {
+  width: clamp(80px, 25vmin, 120px);
+  height: clamp(80px, 25vmin, 120px);
+  animation: lightningRing 2.4s ease-out infinite;
+}
+
+.lightning-ring-2 {
+  width: clamp(80px, 25vmin, 120px);
+  height: clamp(80px, 25vmin, 120px);
+  animation: lightningRing 2.4s ease-out infinite 1.2s;
+}
+
+@keyframes lightningRing {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.lightning-bolt {
+  font-size: clamp(56px, 20vmin, 96px);
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 12px var(--color-primary-glow-strong));
+  animation: lightningFlash 1.8s ease-in-out infinite;
+}
+
+@keyframes lightningFlash {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  10% { transform: scale(1.15) rotate(-6deg); }
+  20% { transform: scale(0.95) rotate(4deg); }
+  30%, 80% { transform: scale(1) rotate(0deg); }
+}
+
+.lightning-spark {
+  position: absolute;
+  font-size: 14px;
+  color: var(--color-primary);
+  opacity: 0;
+  z-index: 2;
+}
+
+.spark-1 {
+  top: 20%;
+  left: 15%;
+  animation: lightningSpark 2.4s ease-in-out infinite;
+}
+
+.spark-2 {
+  top: 30%;
+  right: 18%;
+  animation: lightningSpark 2.4s ease-in-out infinite 0.8s;
+}
+
+.spark-3 {
+  bottom: 22%;
+  left: 40%;
+  animation: lightningSpark 2.4s ease-in-out infinite 1.6s;
+}
+
+@keyframes lightningSpark {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.4); }
+  20% { opacity: 1; transform: scale(1.2); }
+  40% { opacity: 0.6; transform: scale(1); }
+}
+
+/* ============================================
+   动画 2：水波纹 - 灵感发酵
+   ============================================ */
+.anim-ripple {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ripple-drop {
+  font-size: clamp(52px, 18vmin, 84px);
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 12px rgba(91, 143, 185, 0.4));
+  animation: rippleDrop 2.4s ease-in-out infinite;
+}
+
+@keyframes rippleDrop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.06); }
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary-light);
+  opacity: 0;
+}
+
+.ripple-wave-1 {
+  width: clamp(70px, 22vmin, 100px);
+  height: clamp(70px, 22vmin, 100px);
+  animation: rippleWave 3s ease-out infinite;
+}
+
+.ripple-wave-2 {
+  width: clamp(70px, 22vmin, 100px);
+  height: clamp(70px, 22vmin, 100px);
+  animation: rippleWave 3s ease-out infinite 1s;
+}
+
+.ripple-wave-3 {
+  width: clamp(70px, 22vmin, 100px);
+  height: clamp(70px, 22vmin, 100px);
+  animation: rippleWave 3s ease-out infinite 2s;
+}
+
+@keyframes rippleWave {
+  0% { transform: scale(0.5); opacity: 0.8; border-color: var(--color-primary); }
+  100% { transform: scale(2.4); opacity: 0; border-color: var(--color-primary-light); }
+}
+
+/* ============================================
+   动画 3：树形生长 - 生长成林
+   ============================================ */
+.anim-tree {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tree-emoji {
+  font-size: clamp(56px, 19vmin, 88px);
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 6px 12px rgba(122, 155, 118, 0.35));
+  transform-origin: bottom center;
+  animation: treeGrow 2.4s var(--ease-spring) infinite;
+}
+
+@keyframes treeGrow {
+  0% { transform: scale(0.7) translateY(10px); opacity: 0.6; }
+  40% { transform: scale(1.08) translateY(0); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.tree-branch {
+  position: absolute;
+  background: linear-gradient(90deg, var(--color-primary-light), transparent);
+  height: 3px;
+  border-radius: var(--radius-full);
+  transform-origin: left center;
+  opacity: 0;
+  z-index: 2;
+}
+
+.tree-branch-1 {
+  width: 50px;
+  top: 35%;
+  left: 50%;
+  animation: branchGrow 3s var(--ease-soft) infinite;
+}
+
+.tree-branch-2 {
+  width: 60px;
+  top: 55%;
+  left: 50%;
+  transform: rotate(35deg);
+  animation: branchGrow 3s var(--ease-soft) infinite 0.8s;
+}
+
+.tree-branch-3 {
+  width: 45px;
+  top: 45%;
+  left: 50%;
+  transform: rotate(-30deg);
+  animation: branchGrow 3s var(--ease-soft) infinite 1.6s;
+}
+
+@keyframes branchGrow {
+  0% { width: 0; opacity: 0; }
+  30% { opacity: 0.8; }
+  60% { opacity: 0.4; }
+  100% { width: var(--branch-w, 50px); opacity: 0; }
+}
+
+.tree-leaf {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0;
+  z-index: 4;
+}
+
+.tree-leaf-1 {
+  top: 30%;
+  left: 60%;
+  animation: leafFall 4s ease-in-out infinite;
+}
+
+.tree-leaf-2 {
+  top: 50%;
+  left: 75%;
+  animation: leafFall 4s ease-in-out infinite 1.3s;
+}
+
+.tree-leaf-3 {
+  top: 65%;
+  left: 30%;
+  animation: leafFall 4s ease-in-out infinite 2.6s;
+}
+
+@keyframes leafFall {
+  0% { opacity: 0; transform: translate(0, -10px) rotate(0deg); }
+  20% { opacity: 1; transform: translate(8px, 0) rotate(15deg); }
+  100% { opacity: 0; transform: translate(-20px, 60px) rotate(-90deg); }
+}
+
+/* 响应式：小屏适配（基于 vmin 已自适应，仅做微调） */
+@media (max-height: 640px) {
+  .onboarding-visual {
+    width: clamp(140px, 45vmin, 220px);
+    height: clamp(140px, 45vmin, 220px);
+    margin-bottom: var(--space-5);
+  }
+}

@@ -1,0 +1,210 @@
+/* ============================================
+   灵涌 MindSpring - 暗色主题覆盖规则
+   仅在 body.theme-dark 时生效
+   解决硬编码浅色值在 night 主题下的视觉破损
+   ============================================ */
+
+body.theme-dark {
+  /* 暗色模式下的阴影加深 */
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-card-soft: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+  /* 卡片背景的半透明白调整为半透明深色 */
+  --color-card: rgba(45, 45, 65, 0.92);
+  --color-card-soft: rgba(40, 40, 60, 0.75);
+  --color-mist-light: rgba(60, 60, 80, 0.5);
+  --color-mist-dark: rgba(80, 80, 100, 0.4);
+}
+
+/* ============================================
+   1. 闪电卡页面 - 硬编码浅色渐变背景覆盖
+   ============================================ */
+body.theme-dark .flashcard-view {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 163, 115, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, rgba(184, 212, 217, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 80%, rgba(212, 163, 115, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #25253D 0%, #1A1A2E 100%);
+}
+
+body.theme-dark .flashcard-input::placeholder {
+  color: rgba(250, 247, 244, 0.35);
+}
+
+/* 闪电卡工具栏毛玻璃 */
+body.theme-dark .flashcard-tool {
+  background: rgba(60, 60, 80, 0.5);
+  color: rgba(250, 247, 244, 0.8);
+}
+
+body.theme-dark .flashcard-tool:hover {
+  background: rgba(80, 80, 100, 0.6);
+}
+
+body.theme-dark .flashcard-tool.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* 标签 chip */
+body.theme-dark .flashcard-tag-chip {
+  background: rgba(60, 60, 80, 0.6);
+  color: var(--color-primary-light);
+}
+
+/* 关闭按钮 */
+body.theme-dark .flashcard-close {
+  background: rgba(60, 60, 80, 0.5);
+  color: rgba(250, 247, 244, 0.8);
+}
+
+body.theme-dark .flashcard-close:active {
+  background: rgba(80, 80, 100, 0.7);
+}
+
+/* 完成按钮 */
+body.theme-dark .flashcard-done {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* ============================================
+   2. 毛玻璃元素 - rgba(255,255,255,*) 覆盖
+   ============================================ */
+body.theme-dark .detail-back,
+body.theme-dark .detail-action-btn,
+body.theme-dark .boxes-back,
+body.theme-dark .boxes-view-toggle,
+body.theme-dark .boxes-view-toggle button.active,
+body.theme-dark .boxes-search,
+body.theme-dark .profile-back-btn,
+body.theme-dark .profile-edit-back {
+  background: rgba(60, 60, 80, 0.6);
+  color: rgba(250, 247, 244, 0.85);
+}
+
+body.theme-dark .boxes-view-toggle button {
+  background: transparent;
+  color: rgba(250, 247, 244, 0.5);
+}
+
+body.theme-dark .boxes-view-toggle button.active {
+  background: var(--color-card);
+  color: var(--color-primary);
+}
+
+/* ============================================
+   3. 详情页 - 白色背景覆盖
+   ============================================ */
+body.theme-dark .detail-bottom-bar {
+  background: rgba(40, 40, 60, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .detail-delete-box {
+  background: var(--color-card);
+  color: var(--color-text);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.theme-dark .detail-tag {
+  background: rgba(212, 163, 115, 0.15);
+  color: var(--color-primary-light);
+}
+
+/* ============================================
+   4. 盒子卡片边框 - rgba(0,0,0,0.03) 覆盖
+   ============================================ */
+body.theme-dark .box-card {
+  background: var(--color-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--color-text);
+}
+
+body.theme-dark .box-card-name,
+body.theme-dark .box-card-desc,
+body.theme-dark .box-card-footer {
+  color: var(--color-text);
+}
+
+body.theme-dark .box-card-desc,
+body.theme-dark .box-card-footer {
+  color: rgba(250, 247, 244, 0.6);
+}
+
+/* ============================================
+   5. 个人中心 - 硬编码深色渐变在暗色下融合问题
+   ============================================ */
+body.theme-dark .profile-card {
+  background: var(--color-card);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.theme-dark .profile-name {
+  color: var(--color-text);
+}
+
+body.theme-dark .profile-subtitle {
+  color: rgba(250, 247, 244, 0.6);
+}
+
+/* ============================================
+   6. 首页导航卡片图标颜色（保留区分色但提亮）
+   ============================================ */
+body.theme-dark .nav-card.canvas .nav-card-icon {
+  background: rgba(107, 155, 165, 0.25);
+  color: #8BC4D4;
+}
+
+body.theme-dark .nav-card.boxes .nav-card-icon {
+  background: rgba(180, 200, 165, 0.25);
+  color: #B5CDA0;
+}
+
+body.theme-dark .nav-card.dailyspark .nav-card-icon {
+  background: rgba(212, 163, 115, 0.25);
+  color: #E8C9A8;
+}
+
+body.theme-dark .nav-card.profile .nav-card-icon {
+  background: rgba(139, 111, 92, 0.25);
+  color: #C9A98B;
+}
+
+/* 闪电卡水雾粒子调暗（白色粒子在暗色下过亮） */
+body.theme-dark .flashcard-mist .particle {
+  background: rgba(212, 163, 115, 0.15);
+}
+
+/* ============================================
+   7. 通用 - 输入框、文本域在暗色下的边框
+   ============================================ */
+body.theme-dark input,
+body.theme-dark textarea {
+  background: rgba(60, 60, 80, 0.5);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+}
+
+body.theme-dark input::placeholder,
+body.theme-dark textarea::placeholder {
+  color: rgba(250, 247, 244, 0.35);
+}
+
+body.theme-dark input:focus,
+body.theme-dark textarea:focus {
+  border-color: var(--color-primary);
+}
+
+/* ============================================
+   8. 飞书同步徽章/状态指示器
+   ============================================ */
+body.theme-dark .box-sync-badge,
+body.theme-dark .sync-indicator {
+  background: rgba(60, 60, 80, 0.6);
+  color: rgba(250, 247, 244, 0.8);
+}

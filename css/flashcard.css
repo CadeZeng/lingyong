@@ -1,0 +1,531 @@
+/* ============================================
+   灵涌 MindSpring - 闪电卡样式
+   晨曦微光暖色径向渐变
+   ============================================ */
+
+.flashcard-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 0%, #FFE8D6 0%, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, #E8C9A8 0%, transparent 50%),
+    radial-gradient(ellipse at 0% 80%, #FFD9B8 0%, transparent 40%),
+    linear-gradient(180deg, #FFF8F0 0%, #D4A373 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 水雾粒子背景 */
+.flashcard-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flashcard-mist .particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.6), transparent 70%);
+  filter: blur(2px);
+  animation: mistRise 8s var(--ease-soft) infinite;
+}
+
+.flashcard-mist .particle:nth-child(1) { width: 100px; height: 100px; left: 10%; bottom: -50px; animation-delay: 0s; }
+.flashcard-mist .particle:nth-child(2) { width: 60px; height: 60px; left: 60%; bottom: -30px; animation-delay: 2s; }
+.flashcard-mist .particle:nth-child(3) { width: 80px; height: 80px; left: 30%; bottom: -40px; animation-delay: 4s; }
+.flashcard-mist .particle:nth-child(4) { width: 50px; height: 50px; left: 80%; bottom: -25px; animation-delay: 6s; }
+
+@keyframes mistRise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* 顶部关闭按钮 */
+.flashcard-close {
+  position: absolute;
+  top: var(--space-6);
+  left: var(--space-6);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  color: var(--color-text-soft);
+  transition: all var(--duration-fast) var(--ease-soft);
+}
+
+.flashcard-close:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.flashcard-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 时间戳 */
+.flashcard-timestamp {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  font-family: var(--font-serif);
+  font-size: var(--text-xs);
+  color: var(--color-text-soft);
+  letter-spacing: 0.1em;
+  z-index: 5;
+}
+
+/* 主输入区域 */
+.flashcard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-12) var(--space-8);
+  position: relative;
+  z-index: 5;
+}
+
+.flashcard-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  color: var(--color-text-soft);
+  margin-bottom: var(--space-4);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.flashcard-input {
+  width: 100%;
+  min-height: 200px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: 1.8;
+  color: var(--color-text);
+  resize: none;
+  outline: none;
+  padding: var(--space-2) 0;
+}
+
+.flashcard-input::placeholder {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  color: rgba(44, 42, 40, 0.35);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* 标签输入区 */
+.flashcard-tags-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  min-height: 32px;
+}
+
+.flashcard-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  animation: tagPop var(--duration-base) var(--ease-spring);
+}
+
+.flashcard-tag-chip .remove {
+  cursor: pointer;
+  opacity: 0.6;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.flashcard-tag-chip .remove:hover {
+  opacity: 1;
+}
+
+@keyframes tagPop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.flashcard-tag-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  min-width: 80px;
+  font-family: var(--font-sans);
+}
+
+/* 工具栏 */
+.flashcard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-8) var(--space-8);
+  position: relative;
+  z-index: 5;
+}
+
+.flashcard-tools {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.flashcard-tool {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-soft);
+  transition: all var(--duration-base) var(--ease-spring);
+  position: relative;
+}
+
+.flashcard-tool:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--color-primary-dark);
+}
+
+.flashcard-tool:active {
+  transform: scale(0.92);
+}
+
+.flashcard-tool svg {
+  width: 20px;
+  height: 20px;
+}
+
+.flashcard-tool.active {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--color-primary-glow);
+}
+
+/* 麦克风录音状态 */
+.flashcard-tool.recording {
+  background: #E07A5F;
+  color: white;
+  animation: recordPulse 1.5s var(--ease-soft) infinite;
+}
+
+@keyframes recordPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 122, 95, 0.5); }
+  50% { box-shadow: 0 0 0 12px rgba(224, 122, 95, 0); }
+}
+
+/* 悄悄话模式 */
+.whisper-mode {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-6);
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-full);
+  color: var(--color-text-inverse);
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  z-index: 20;
+  animation: whisperIn var(--duration-base) var(--ease-spring);
+  white-space: nowrap;
+}
+
+.whisper-mode svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  margin-right: var(--space-2);
+}
+
+@keyframes whisperIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* 完成按钮 */
+.flashcard-done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-text);
+  color: var(--color-bg-warm);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-spring);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.flashcard-done:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.flashcard-done:active {
+  transform: scale(0.95);
+}
+
+.flashcard-done:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.flashcard-done svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 语音输入浮层 */
+.voice-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 46, 0.92);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-soft);
+}
+
+/* 语音浮层取消按钮 */
+.voice-cancel {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: var(--color-text-inverse-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+.voice-cancel:active { transform: scale(0.9); background: rgba(255, 255, 255, 0.2); }
+
+.voice-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.voice-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 60px;
+  margin-bottom: var(--space-6);
+}
+
+.voice-wave .bar {
+  width: 4px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: voiceWave 1s var(--ease-soft) infinite alternate;
+}
+
+.voice-wave .bar:nth-child(odd) { animation-duration: 0.7s; }
+.voice-wave .bar:nth-child(3n) { animation-duration: 1.3s; }
+.voice-wave .bar:nth-child(4n) { animation-duration: 0.9s; }
+
+@keyframes voiceWave {
+  0% { height: 8px; }
+  100% { height: 50px; }
+}
+
+.voice-text {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-text-inverse);
+  margin-bottom: var(--space-2);
+}
+
+.voice-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-inverse-soft);
+  letter-spacing: 0.1em;
+}
+
+.voice-stop {
+  margin-top: var(--space-8);
+  padding: var(--space-3) var(--space-6);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  color: white;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-soft);
+}
+
+.voice-stop:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 语音演示标识 */
+.voice-demo-tag {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.05em;
+}
+
+/* 保存成功提示 */
+.save-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--space-4) var(--space-6);
+  background: rgba(26, 26, 46, 0.9);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-md);
+  color: white;
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-soft);
+  text-align: center;
+}
+
+.save-toast.show {
+  opacity: 1;
+}
+
+.save-toast-icon {
+  font-size: 32px;
+  margin-bottom: var(--space-2);
+  color: var(--color-primary);
+}
+
+/* 相机模拟 */
+.camera-overlay {
+  position: absolute;
+  inset: 0;
+  background: #1A1A2E;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base);
+}
+
+.camera-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.camera-viewfinder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background:
+    repeating-linear-gradient(45deg, rgba(212,163,115,0.05) 0px, rgba(212,163,115,0.05) 2px, transparent 2px, transparent 20px),
+    radial-gradient(circle at center, #2a2a3e, #1A1A2E);
+}
+
+.camera-frame {
+  width: 80%;
+  aspect-ratio: 4/3;
+  border: 2px dashed rgba(212, 163, 115, 0.4);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--color-text-inverse-soft);
+  font-size: var(--text-sm);
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.camera-frame-text {
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+}
+
+.camera-demo-tag {
+  padding: var(--space-2) var(--space-4);
+  background: rgba(212, 163, 115, 0.12);
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.05em;
+}
+
+.camera-controls {
+  padding: var(--space-6);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.camera-shutter {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: white;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform var(--duration-fast);
+}
+
+.camera-shutter:active {
+  transform: scale(0.9);
+}
+
+.camera-cancel {
+  color: var(--color-text-inverse-soft);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
