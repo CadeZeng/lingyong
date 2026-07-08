@@ -50,34 +50,24 @@ html, body {
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: scale(0.97);
-  transition: opacity var(--duration-base) var(--ease-soft),
-              transform var(--duration-base) var(--ease-soft);
+  transition: opacity var(--duration-base) var(--ease-soft);
   z-index: 1;
 }
 
 .view.active {
   opacity: 1;
   pointer-events: auto;
-  transform: scale(1);
   z-index: 10;
 }
 
 .view.entering {
-  animation: viewRipple var(--duration-slow) var(--ease-ripple);
+  /* 仅淡入，避免页面切换时的缩放/位移抖动 */
+  animation: viewFade var(--duration-base) var(--ease-soft);
 }
 
-@keyframes viewRipple {
-  0% {
-    opacity: 0;
-    transform: scale(0.95);
-    clip-path: circle(0% at 50% 50%);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    clip-path: circle(150% at 50% 50%);
-  }
+@keyframes viewFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* 衬线标题 */
